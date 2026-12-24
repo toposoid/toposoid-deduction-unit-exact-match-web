@@ -14,6 +14,8 @@ services:
     depends_on:
       - data-accessor-redis-web
       - data-accessor-neo4j-web
+    volumes:
+      - keyshare:/tmp/share    
   
   redis:
     #restart: always
@@ -40,6 +42,8 @@ services:
       - TOPOSOID_GRAPHDB_HOST=neo4j
       - PRIVATE_IP_ADDRESS=data-accessor-neo4j-web
       - PLAY_HTTP_PORT=9005
+      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web 
+      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015 
     ports:
       - 9005:9005
     depends_on:
@@ -222,6 +226,8 @@ services:
       - PLAY_HTTP_PORT=9007
       - TOPOSOID_CORENLP_HOST=corenlp
       - TOPOSOID_PARSER_SPACY_MODEL_EN=en_core_web_md
+      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web 
+      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015 
     ports:
       - 9007:9007
     depends_on:
@@ -296,6 +302,9 @@ services:
     image: toposoid/toposoid-language-detector-web:0.7-SNAPSHOT
     ports:
       - 9017:9017
+    environment:
+      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web 
+      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015 
 
 
   toposoid-file-upload-facade-web:

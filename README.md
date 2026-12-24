@@ -11,8 +11,8 @@ This microservice provides the ability to determine if the text you enter matche
   * <img width="1166" src="https://github.com/toposoid/toposoid-deduction-unit-exact-match-web/assets/82787843/34851da1-5555-47bd-9cf6-6a84dcc8a81a">
 
 ## Requirements
-* Docker version 20.10.x, or late
-* docker-compose version 1.22.x
+* Docker version 29.4.x, or late
+* docker-compose version 5.1.x
 * The following microservices must be running
   * scala-data-accessor-neo4j-web
   * neo4j
@@ -25,15 +25,16 @@ This microservice provides the ability to determine if the text you enter matche
 
 ## Setup For Standalone
 ```bssh
-docker-compose up
+docker compose up
 ```
 The first startup takes a long time until docker pull finishes.
 ## Usage
+- Execute the following on the Docker host.
 ```bash
 # Please refer to the following for information on registering data to try deduction.
 # ref. https://github.com/toposoid/toposoid-knowledge-register-web
 #for example
-curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"test-user", "username":"guest", "roleId":0, "csrfToken":""}' -d '{
+TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-deduction-unit-exact-match-web/ {print $1}') bash -c "cd /app/toposoid-deduction-unit-exact-match-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
     "premiseList": [],
     "premiseLogicRelation": [],
     "claimList": [
@@ -64,7 +65,7 @@ curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STAT
 
 
 # Deduction
-curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"test-user", "username":"guest", "roleId":0, "csrfToken":""}' -d '{
+TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-deduction-unit-exact-match-web/ {print $1}') bash -c "cd /app/toposoid-deduction-unit-exact-match-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
   "analyzedSentenceObjects": [
     {
       "nodeMap": {
@@ -246,6 +247,115 @@ curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STAT
     "maxTargetKnowledgeCount": 10
   }
 }' http://localhost:9101/execute
+```
+
+
+## Output
+```json
+[
+  {
+    "propositionId": "612bf3d6-bdb5-47b9-a3a6-185015c8c414",
+    "sentenceId": "4a2994a1-ec7a-438b-a290-0cfb563a5170",
+    "coveredPropositionEdges": [
+      {
+        "sourceNode": {
+          "terminalSurface": "産むが",
+          "terminalId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-1",
+          "isConfirmed": true,
+          "terminalUrl": "",
+          "matchedKnowledgeNodes": [
+            {
+              "propositionId": "01a2a5f3-ee84-7ea3-b2a9-b5b5699d39c7",
+              "isNegativeMeaning": false,
+              "featureInfo": {
+                "featureId": "",
+                "featureType": 4,
+                "similarity": -1
+              },
+              "nodeType": 1,
+              "deductionUnit": "ClauseBaseMatch",
+              "nodeId": "01a2a5f3-ee86-7ff5-8f26-e1ba7d0c97e9-1",
+              "sentenceId": "01a2a5f3-ee86-7ff5-8f26-e1ba7d0c97e9",
+              "isDenialWord": false,
+              "caseNameOnEdge": "連用"
+            }
+          ]
+        },
+        "destinationNode": {
+          "terminalSurface": "易し。",
+          "terminalId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-2",
+          "isConfirmed": true,
+          "terminalUrl": "",
+          "matchedKnowledgeNodes": [
+            {
+              "propositionId": "01a2a5f3-ee84-7ea3-b2a9-b5b5699d39c7",
+              "isNegativeMeaning": false,
+              "featureInfo": {
+                "featureId": "",
+                "featureType": 4,
+                "similarity": -1
+              },
+              "nodeType": 1,
+              "deductionUnit": "ClauseBaseMatch",
+              "nodeId": "01a2a5f3-ee86-7ff5-8f26-e1ba7d0c97e9-2",
+              "sentenceId": "01a2a5f3-ee86-7ff5-8f26-e1ba7d0c97e9",
+              "isDenialWord": false,
+              "caseNameOnEdge": "連用"
+            }
+          ]
+        }
+      },
+      {
+        "sourceNode": {
+          "terminalSurface": "案ずるより",
+          "terminalId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-0",
+          "isConfirmed": true,
+          "terminalUrl": "",
+          "matchedKnowledgeNodes": [
+            {
+              "propositionId": "01a2a5f3-ee84-7ea3-b2a9-b5b5699d39c7",
+              "isNegativeMeaning": false,
+              "featureInfo": {
+                "featureId": "",
+                "featureType": 4,
+                "similarity": -1
+              },
+              "nodeType": 1,
+              "deductionUnit": "ClauseBaseMatch",
+              "nodeId": "01a2a5f3-ee86-7ff5-8f26-e1ba7d0c97e9-0",
+              "sentenceId": "01a2a5f3-ee86-7ff5-8f26-e1ba7d0c97e9",
+              "isDenialWord": false,
+              "caseNameOnEdge": "連用"
+            }
+          ]
+        },
+        "destinationNode": {
+          "terminalSurface": "産むが",
+          "terminalId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-1",
+          "isConfirmed": true,
+          "terminalUrl": "",
+          "matchedKnowledgeNodes": [
+            {
+              "propositionId": "01a2a5f3-ee84-7ea3-b2a9-b5b5699d39c7",
+              "isNegativeMeaning": false,
+              "featureInfo": {
+                "featureId": "",
+                "featureType": 4,
+                "similarity": -1
+              },
+              "nodeType": 1,
+              "deductionUnit": "ClauseBaseMatch",
+              "nodeId": "01a2a5f3-ee86-7ff5-8f26-e1ba7d0c97e9-1",
+              "sentenceId": "01a2a5f3-ee86-7ff5-8f26-e1ba7d0c97e9",
+              "isDenialWord": false,
+              "caseNameOnEdge": "連用"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]
 ```
 
 ## For details on Input Json 
