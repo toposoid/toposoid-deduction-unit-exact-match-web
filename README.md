@@ -11,8 +11,8 @@ This microservice provides the ability to determine if the text you enter matche
   * <img width="1166" src="https://github.com/toposoid/toposoid-deduction-unit-exact-match-web/assets/82787843/34851da1-5555-47bd-9cf6-6a84dcc8a81a">
 
 ## Requirements
-* Docker version 20.10.x, or late
-* docker-compose version 1.22.x
+* Docker version 29.4.x, or late
+* docker-compose version 5.1.x
 * The following microservices must be running
   * scala-data-accessor-neo4j-web
   * neo4j
@@ -29,11 +29,12 @@ docker-compose up
 ```
 The first startup takes a long time until docker pull finishes.
 ## Usage
+- Execute the following on the Docker host.
 ```bash
 # Please refer to the following for information on registering data to try deduction.
 # ref. https://github.com/toposoid/toposoid-knowledge-register-web
 #for example
-curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"test-user", "username":"guest", "roleId":0, "csrfToken":""}' -d '{
+TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-deduction-unit-exact-match-web/ {print $1}') bash -c "cd /app/toposoid-deduction-unit-exact-match-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
     "premiseList": [],
     "premiseLogicRelation": [],
     "claimList": [
@@ -64,7 +65,7 @@ curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STAT
 
 
 # Deduction
-curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"test-user", "username":"guest", "roleId":0, "csrfToken":""}' -d '{
+TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-deduction-unit-exact-match-web/ {print $1}') bash -c "cd /app/toposoid-deduction-unit-exact-match-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
   "analyzedSentenceObjects": [
     {
       "nodeMap": {
@@ -247,6 +248,9 @@ curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STAT
   }
 }' http://localhost:9101/execute
 ```
+
+
+## Output
 
 ## For details on Input Json 
 see below.
