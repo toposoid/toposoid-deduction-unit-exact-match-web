@@ -25,7 +25,7 @@ This microservice provides the ability to determine if the text you enter matche
 
 ## Setup For Standalone
 ```bssh
-docker-compose up
+docker compose up
 ```
 The first startup takes a long time until docker pull finishes.
 ## Usage
@@ -251,6 +251,112 @@ TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /
 
 
 ## Output
+```json
+[
+  {
+    "propositionId": "612bf3d6-bdb5-47b9-a3a6-185015c8c414",
+    "sentenceId": "4a2994a1-ec7a-438b-a290-0cfb563a5170",
+    "coveredPropositionEdges": [
+      {
+        "sourceNode": {
+          "terminalSurface": "産むが",
+          "terminalId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-1",
+          "isConfirmed": true,
+          "terminalUrl": "",
+          "matchedKnowledgeNodes": [
+            {
+              "propositionId": "01a2a5f3-ee84-7ea3-b2a9-b5b5699d39c7",
+              "isNegativeMeaning": false,
+              "featureInfo": {
+                "featureId": "",
+                "featureType": 4,
+                "similarity": -1
+              },
+              "nodeType": 1,
+              "deductionUnit": "ClauseBaseMatch",
+              "nodeId": "01a2a5f3-ee86-7ff5-8f26-e1ba7d0c97e9-1",
+              "sentenceId": "01a2a5f3-ee86-7ff5-8f26-e1ba7d0c97e9",
+              "isDenialWord": false,
+              "caseNameOnEdge": "連用"
+            }
+          ]
+        },
+        "destinationNode": {
+          "terminalSurface": "易し。",
+          "terminalId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-2",
+          "isConfirmed": true,
+          "terminalUrl": "",
+          "matchedKnowledgeNodes": [
+            {
+              "propositionId": "01a2a5f3-ee84-7ea3-b2a9-b5b5699d39c7",
+              "isNegativeMeaning": false,
+              "featureInfo": {
+                "featureId": "",
+                "featureType": 4,
+                "similarity": -1
+              },
+              "nodeType": 1,
+              "deductionUnit": "ClauseBaseMatch",
+              "nodeId": "01a2a5f3-ee86-7ff5-8f26-e1ba7d0c97e9-2",
+              "sentenceId": "01a2a5f3-ee86-7ff5-8f26-e1ba7d0c97e9",
+              "isDenialWord": false,
+              "caseNameOnEdge": "連用"
+            }
+          ]
+        }
+      },
+      {
+        "sourceNode": {
+          "terminalSurface": "案ずるより",
+          "terminalId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-0",
+          "isConfirmed": true,
+          "terminalUrl": "",
+          "matchedKnowledgeNodes": [
+            {
+              "propositionId": "01a2a5f3-ee84-7ea3-b2a9-b5b5699d39c7",
+              "isNegativeMeaning": false,
+              "featureInfo": {
+                "featureId": "",
+                "featureType": 4,
+                "similarity": -1
+              },
+              "nodeType": 1,
+              "deductionUnit": "ClauseBaseMatch",
+              "nodeId": "01a2a5f3-ee86-7ff5-8f26-e1ba7d0c97e9-0",
+              "sentenceId": "01a2a5f3-ee86-7ff5-8f26-e1ba7d0c97e9",
+              "isDenialWord": false,
+              "caseNameOnEdge": "連用"
+            }
+          ]
+        },
+        "destinationNode": {
+          "terminalSurface": "産むが",
+          "terminalId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-1",
+          "isConfirmed": true,
+          "terminalUrl": "",
+          "matchedKnowledgeNodes": [
+            {
+              "propositionId": "01a2a5f3-ee84-7ea3-b2a9-b5b5699d39c7",
+              "isNegativeMeaning": false,
+              "featureInfo": {
+                "featureId": "",
+                "featureType": 4,
+                "similarity": -1
+              },
+              "nodeType": 1,
+              "deductionUnit": "ClauseBaseMatch",
+              "nodeId": "01a2a5f3-ee86-7ff5-8f26-e1ba7d0c97e9-1",
+              "sentenceId": "01a2a5f3-ee86-7ff5-8f26-e1ba7d0c97e9",
+              "isDenialWord": false,
+              "caseNameOnEdge": "連用"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]
+```
 
 ## For details on Input Json 
 see below.
